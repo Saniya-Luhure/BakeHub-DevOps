@@ -6,6 +6,8 @@ RUN a2enmod rewrite
 
 COPY . /var/www/html/
 
+RUN echo "DirectoryIndex _Home.html index.php index.html" >> /etc/apache2/apache2.conf
+
 RUN chown -R www-data:www-data /var/www/html
 
 EXPOSE 80
