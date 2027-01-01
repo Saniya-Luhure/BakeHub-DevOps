@@ -1,20 +1,18 @@
 <?php
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-    //Database Credentials
-    $servername = "localhost";
-    $username = "root";
-    $password = "";
-    $dbname = "bakehub";
+$servername = getenv('DB_HOST') ?: 'bakehub.cf60o0icsl4k.ap-south-1.rds.amazonaws.com';
+$username = getenv('DB_USER') ?: 'bakeadmin';
+$password = getenv('DB_PASSWORD') ?: '';
+$dbname = getenv('DB_NAME') ?: 'bakehub';
+$port = (int)(getenv('DB_PORT') ?: 3306);
 
-    //Create Connection
-    $conn = new mysqli($servername, $username, $password, $dbname);
-    
-    // --- Check Connection ---
-    if ($conn->connect_error) {
-        echo json_encode(['status' => 'error', 'message' => 'Database connection failed: ' . $conn->connect_error]);
-        exit;
-    }    
+$conn = new mysqli($servername, $username, $password, $dbname, $port);
+
+if ($conn->connect_error) {
+    error_log('Database connection failed: ' . $conn->connect_error);
+    die('Database connection failed.');
+}
 ?>
